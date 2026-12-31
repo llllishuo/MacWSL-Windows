@@ -83,6 +83,9 @@ D:\Work\MacWSL\
 > 约定：所有 `.cmd` 文件一律 **ASCII + CRLF**。cmd.exe 在 GBK 代码页下读 LF 换行 + 多字节
 > 中文注释会串行，把注释内容当成命令甚至塞进 ssh 参数（本工具包开发过程中真实踩过）。
 > 需要中文说明就写进 `.md`，别写进 `.cmd` 的 `rem`。
+> 仓库里的 `.gitattributes` 已把 `*.cmd` / `*.ps1` 固定为 `eol=crlf`，`git clone` 会自动
+> 得到 CRLF；如果走 GitHub 网页的 **Download ZIP**，先确认 `.cmd` 是 CRLF、`.ps1` 开头有 BOM，
+> 否则会重现上面那个坑。
 
 > 入口只有一个：`D:\Work\MacWSL\bin`（在用户 PATH 里置顶）。
 > 旧位置 `C:\Data\reims-go\bin\mac.cmd` 曾在 2026-12-31 作为转发器存在，
