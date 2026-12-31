@@ -1,0 +1,18 @@
+# MacWSL ssh 别名片段
+#
+# 由 scripts\install.ps1 自动写入 ~\.ssh\config（带 # >>> MacWSL >>> 标记，可重复安装），
+# 一般不需要手工操作。这里留一份原样，供手工合并或排错时对照。
+#
+# 用法（必须用 OpenSSH 10.x 客户端）：
+#   & "C:\Program Files\Git\usr\bin\ssh.exe" macos
+# Windows 自带的 C:\Windows\System32\OpenSSH\ssh.exe 是 9.5p1，
+# 对本机 sshd 10.5p1 能认证、能拿到退出码，但 stdout 一个字节都回不来。
+
+Host macos
+    HostName 127.0.0.1
+    Port 2222
+    User reims
+    IdentityFile C:/Data/reims-go/tmp/reims_key
+    IdentitiesOnly yes
+    StrictHostKeyChecking no
+    LogLevel ERROR

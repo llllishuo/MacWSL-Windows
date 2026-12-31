@@ -1,0 +1,10 @@
+{
+  "_comment": "把下面这一项粘到 Windows Terminal settings.json 的 profiles.list 里（scripts\\install.ps1 会自动做，这里是手工备份方案）。commandline 里的路径就是本工具包的 bin\\mac.ps1。",
+
+  "commandline": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\\Work\\MacWSL\\bin\\mac.ps1 sh",
+  "guid": "{7e3c1a2b-9d4f-4c8e-b1a6-2f5d8c9e4b31}",
+  "hidden": false,
+  "name": "macOS",
+  "startingDirectory": "D:\\Work\\MacWSL",
+  "suppressApplicationTitle": false
+}

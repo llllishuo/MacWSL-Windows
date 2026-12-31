@@ -1,0 +1,50 @@
+{
+  "_comment": "MacWSL 唯一配置源。改这里，然后运行 scripts\\install.ps1 重新生成 config\\macwsl.env.cmd 并刷新系统集成。",
+
+  "reimsHome": "C:\\Data\\reims-go",
+  "ctlExe": "C:\\Data\\reims-go\\runtimes\\c3f4008\\bin\\reims-ctl.exe",
+  "vmName": "macos_develop",
+
+  "ssh": {
+    "host": "127.0.0.1",
+    "port": 2222,
+    "user": "reims",
+    "identityFile": "C:\\Data\\reims-go\\tmp\\reims_key",
+    "hostAlias": "macos"
+  },
+
+  "_sshClients_comment": "按顺序尝试，第一个存在且可用的生效。Windows 自带的 C:\\Windows\\System32\\OpenSSH\\ssh.exe 是 9.5p1，与本机 sshd 10.5p1 数据通道不兼容（能连、无输出），不要放进来。",
+  "sshClients": [
+    "C:\\Program Files\\Git\\usr\\bin\\ssh.exe",
+    "C:\\Program Files (x86)\\Git\\usr\\bin\\ssh.exe"
+  ],
+
+  "startup": {
+    "headless": true,
+    "startOnLogon": true,
+    "warmTaskName": "macOS-VM-Warm"
+  },
+
+  "_image_comment": "创建新虚拟机时用的 macOS 镜像来源。mode: download=从 Apple 下恢复镜像(约1GB)；offline=下载离线完整安装包(13-20GB)；installer=本地安装镜像(DMG/BaseSystem.img)；disk=已装好 macOS 的磁盘(qcow2/raw)。脚本：scripts\\bootstrap-vm.ps1",
+  "image": {
+    "mode": "offline",
+    "macosVersion": "26.7.5",
+    "path": "C:\\Data\\reims-go\\data\\reims-ctl\\installers\\macOS-Tahoe-26.7.5-25G450-offline-installer.img",
+    "sha256": "c16636ef78e765017073cf9ea4cdffcd610a4693a7603ea091ba10b4fc3f7530",
+    "recordedAt": "2026-12-31"
+  },
+
+  "_create_comment": "新虚拟机的默认规格，与本机 vm.toml 保持一致；bootstrap-vm.ps1 用。",
+  "create": {
+    "cpus": 6,
+    "memory": "4G",
+    "diskSize": "128G",
+    "graphics": "vmware-svga",
+    "sshPort": 2222
+  },
+
+  "gui": {
+    "autoEnable": false,
+    "display": "vmware-svga"
+  }
+}

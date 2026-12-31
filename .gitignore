@@ -1,0 +1,14 @@
+# install.ps1 生成的、与本机绑定的文件：不进仓库
+config/macwsl.env.cmd
+config/backup-path.txt
+config/backup-task-*.xml
+config/reims_key.acl.bak
+
+# 备份与临时
+*.bak
+*.bak-*
+*.log
+*.tmp
+
+# 调试/本地覆盖
+config/macwsl.local.json
